@@ -14,7 +14,12 @@ import (
 )
 
 func main() {
-	app := NewApp("/tmp/qme.sock")
+	tmpDir := os.Getenv("TMPDIR")
+	if tmpDir == "" {
+		tmpDir = "/tmp"
+	}
+	sockAddress := fmt.Sprintf("%s/qme-%d.sock", tmpDir, os.Getuid())
+	app := NewApp(sockAddress)
 	app.Run()
 }
 
